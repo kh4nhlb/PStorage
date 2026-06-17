@@ -63,7 +63,7 @@ nmap --top-ports=10            # Top N port phổ biến nhất
 
 > 💡 Mặc định Nmap scan **top 1000 TCP port** bằng `-sS` (root) hoặc `-sT` (không root).
 
-### 🚦 6 Trạng thái Port
+#### 🚦 6 Trạng thái Port
 
 | Trạng thái | Ý nghĩa |
 |------------|---------|
@@ -74,7 +74,7 @@ nmap --top-ports=10            # Top N port phổ biến nhất
 | `open\|filtered` | Không phân biệt được — thường gặp với UDP / Idle scan |
 | `closed\|filtered` | Chỉ xuất hiện trong IP ID Idle scan |
 
-### 🔥 DROP vs REJECT
+#### 🔥 DROP vs REJECT
 
 | Kiểu firewall | Nmap nhận | Thời gian |
 |--------------|-----------|-----------|
@@ -87,7 +87,7 @@ nmap --top-ports=10            # Top N port phổ biến nhất
 
 ## 4. 🔫 Scan Techniques
 
-### TCP Scans
+#### TCP Scans
 
 | Flag | Tên | Mô tả |
 |------|-----|-------|
@@ -97,7 +97,7 @@ nmap --top-ports=10            # Top N port phổ biến nhất
 | `-sW` | TCP Window | Như ACK nhưng phân tích TCP window size trong RST. |
 | `-sM` | TCP Maimon | Gửi FIN/ACK. Ít dùng — nhiều OS hiện đại không tuân RFC 793. |
 
-### Stealth / Evasion Scans
+#### Stealth / Evasion Scans
 
 | Flag | Tên | Mô tả |
 |------|-----|-------|
@@ -107,7 +107,7 @@ nmap --top-ports=10            # Top N port phổ biến nhất
 
 > ⚠️ `-sN/-sF/-sX` **không hoạt động với Windows** — Windows luôn trả RST. Chỉ hiệu quả với Linux/Unix.
 
-### UDP
+#### UDP
 
 | Phản hồi | Trạng thái |
 |----------|-----------|
@@ -121,7 +121,7 @@ nmap -sU -F <target>     # UDP scan top 100 port (chậm)
 
 > ⚠️ UDP scan gửi datagram rỗng — chỉ nhận response nếu ứng dụng được cấu hình trả lời. Kết quả `open|filtered` rất phổ biến.
 
-### Specialized
+#### Specialized
 
 | Flag | Mô tả |
 |------|-------|
@@ -144,7 +144,7 @@ nmap -p- -sV -v --stats-every=5s <target> # Full scan với tiến độ real-ti
 
 > 💡 Nhấn `[Space Bar]` trong lúc scan để xem % tiến độ tức thì.
 
-### Cách `-sV` hoạt động (Banner Grabbing)
+#### Cách `-sV` hoạt động (Banner Grabbing)
 
 1. Kết nối → đọc **banner** server gửi về (TCP flag `PSH`)
 2. Nếu banner không đủ → dùng **signature matching** (chậm hơn)
@@ -177,7 +177,7 @@ sudo tcpdump -i eth0 host <attacker> and <target>   # Bắt traffic song song
 | `-T4` | Aggressive | Mạng nhanh, HTB lab |
 | `-T5` | Insane | Nhanh nhất, dễ miss |
 
-### Tuning thủ công
+#### Tuning thủ công
 
 | Option | Mặc định | Mô tả |
 |--------|----------|-------|
@@ -206,7 +206,7 @@ nmap --script banner,smtp-commands <target>   # Script cụ thể
 nmap --script <tên> --script-args <args> <target>
 ```
 
-### 14 Category
+#### 14 Category
 
 | Category | Mục đích |
 |----------|---------|
@@ -225,7 +225,7 @@ nmap --script <tên> --script-args <args> <target>
 | `external` | Dùng dịch vụ bên ngoài |
 | `version` | Mở rộng service detection |
 
-### Vuln scan thực tế
+#### Vuln scan thực tế
 
 ```bash
 nmap -p 80 -sV --script vuln <target>
@@ -243,7 +243,7 @@ Script `vuln` tìm được: **CVE + CVSS score**, đường dẫn nhạy cảm 
 | **IDS** | Phát hiện tấn công, báo cáo admin — **thụ động** |
 | **IPS** | Tự động chặn khi phát hiện — **chủ động** |
 
-### ACK Scan — Phát hiện firewall rule
+#### ACK Scan — Phát hiện firewall rule
 
 `-sA` khó bị chặn hơn `-sS` vì firewall thường cho ACK đi qua (nghĩ là traffic nội bộ).
 
@@ -258,7 +258,7 @@ Script `vuln` tìm được: **CVE + CVSS score**, đường dẫn nhạy cảm 
 nmap -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace <target>
 ```
 
-### Decoy — Ẩn IP thật
+#### Decoy — Ẩn IP thật
 
 ```bash
 nmap -sS -D RND:5 <target>                    # 5 IP giả ngẫu nhiên
@@ -267,7 +267,7 @@ nmap -sS -D 1.1.1.1,2.2.2.2,ME <target>       # IP giả cụ thể, ME = IP th�
 
 > ⚠️ Decoy IP phải đang online — nếu không target có thể bị SYN-flood và block.
 
-### Source IP (`-S`) — Giả IP nguồn
+#### Source IP (`-S`) — Giả IP nguồn
 
 Test xem firewall có block theo subnet không. **Chỉ hoạt động khi IP giả cùng subnet với interface đang dùng.**
 
@@ -278,7 +278,7 @@ nmap -p 445 -S 10.129.2.200 -e tun0 -Pn <target>
 
 > ⚠️ Không dùng được qua VPN tunnel (HTB) nếu IP giả khác subnet với interface VPN.
 
-### DNS Port Bypass — `--source-port 53`
+#### DNS Port Bypass — `--source-port 53`
 
 Firewall thường cho port 53 (DNS) đi qua → giả packet đến từ DNS để bypass:
 
@@ -293,7 +293,7 @@ nmap -p 50000 -sS -Pn -n --disable-arp-ping --source-port 53 <target>
 ncat -nv --source-port 53 <target> 50000
 ```
 
-### Kỹ thuật khác
+#### Kỹ thuật khác
 
 ```bash
 nmap -f                      # Fragment packet
@@ -320,6 +320,87 @@ nmap --reason                          # Lý do kết luận trạng thái port
 nmap --stats-every=5s                  # Hiện tiến độ mỗi 5 giây
 xsltproc results.xml -o results.html  # Convert XML → HTML report
 ```
+
+---
+
+## 10. 💡 Lưu ý & Kiến thức bổ sung
+
+#### 🔐 Cần sudo (root) cho các tính năng quan trọng
+
+Các flag sau **bắt buộc cần root** vì cần quyền tạo raw packet:
+
+| Flag | Lý do cần root |
+|------|---------------|
+| `-sS` | Tạo raw TCP packet (SYN scan) |
+| `-sU` | Raw UDP packet |
+| `-sA`, `-sN`, `-sF`, `-sX` | Raw TCP packet |
+| `-O` | OS detection dùng raw packet |
+| `--packet-trace` | Capture packet ở tầng thấp |
+| `-sI` | Idle scan |
+
+Không có root → Nmap tự dùng `-sT` (TCP Connect) thay cho `-sS`.
+
+---
+
+#### 🖥️ TTL Fingerprinting — Đoán OS không cần `-O`
+
+Khi nhận response, giá trị **TTL trong packet** tiết lộ OS của target:
+
+| TTL | OS khả năng cao |
+|-----|----------------|
+| **64** | Linux / Unix |
+| **128** | Windows |
+| **255** | Cisco / Network device |
+
+> TTL giảm dần qua mỗi hop — nếu thấy TTL=63 thì target Linux cách 1 hop. Xem TTL trong output `--packet-trace` hoặc `ping`.
+
+---
+
+#### 🔍 Combo `-Pn -n --disable-arp-ping` — Tại sao dùng cả 3?
+
+Combo này thường thấy khi muốn **scan thuần túy, không bị nhiễu**:
+
+| Flag | Tắt cái gì | Tại sao |
+|------|-----------|---------|
+| `-Pn` | ICMP ping trước khi scan | Không để Nmap bỏ qua host vì nghĩ offline |
+| `-n` | DNS resolution | Tránh leak DNS query, scan nhanh hơn |
+| `--disable-arp-ping` | ARP ping (ưu tiên trong LAN) | Ép dùng phương thức scan đã chọn, không bị ARP override |
+
+Dùng khi: test firewall rule, debug packet, scan qua VPN, hoặc cần kết quả nhất quán.
+
+---
+
+#### 📊 Grep trick với `.gnmap`
+
+File `.gnmap` (grepable) cực tiện để lọc nhanh trong terminal:
+
+```bash
+# Lấy danh sách IP đang online
+grep "Up" results.gnmap | cut -d " " -f2
+
+# Lấy tất cả port mở
+grep "open" results.gnmap
+
+# Lấy IP có port 80 mở
+grep "80/open" results.gnmap | cut -d " " -f2
+
+# Đếm số host có SSH
+grep "22/open" results.gnmap | wc -l
+```
+
+---
+
+#### ⚙️ `--version-intensity` — Điều chỉnh mức độ `-sV`
+
+```bash
+nmap -sV --version-intensity 0 <target>   # Nhẹ nhất — chỉ dùng banner cơ bản
+nmap -sV --version-intensity 5 <target>   # Mặc định
+nmap -sV --version-intensity 9 <target>   # Tích cực nhất — thử mọi probe (chậm)
+nmap -sV --version-light <target>         # = intensity 2 (nhanh, ít chính xác)
+nmap -sV --version-all <target>           # = intensity 9 (chậm, chính xác nhất)
+```
+
+Dùng intensity thấp khi cần **stealth** hoặc scan nhanh. Intensity cao khi service trả về banner mơ hồ.
 
 ---
 
